@@ -79,4 +79,4 @@ def auditar_red(lista_dispositivos):
     logging.info("Auditoría finalizada correctamente.")
 
 if __name__ == "__main__":
-    auditar_red(dispositivos)
+    auditar_red(dispositivos)# Version 1.1 - Validacion de logs mejorada
