@@ -1,0 +1,31 @@
+---
+proyecto: AndesNet-Infraestructura-Segura
+version: "1.0"
+segmentacion_red:
+  - nombre: VLAN_10_GESTION
+    vlan_id: 10
+    subred: "10.10.10.0/24"
+    gateway: "10.10.10.1"
+    descripcion: "Red aislada para administracion SSH/HTTPS y monitoreo"
+  - nombre: VLAN_20_SERVIDORES_API
+    vlan_id: 20
+    subred: "10.10.20.0/24"
+    gateway: "10.10.20.1"
+    descripcion: "Servicios RESTful internos y automatizacion"
+  - nombre: VLAN_99_CUARENTENA
+    vlan_id: 99
+    subred: "10.10.99.0/24"
+    descripcion: "Aislamiento sin salida a Internet"
+
+politicas_firewall:
+  - regla: "Permitir_Gestion_Admin"
+    origen: "10.10.10.0/24"
+    destino: "10.10.20.0/24"
+    puertos: [22, 443]
+    protocolo: "TCP"
+    accion: "ALLOW"
+  - regla: "Bloquear_Trafico_No_Autorizado"
+    origen: "ANY"
+    destino: "10.10.10.0/24"
+    puertos: ["ANY"]
+    accion: "DENY"

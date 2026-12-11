@@ -1,0 +1,13 @@
+# Ficha Técnica: Seguridad, Arquitectura Cloud y DevOps — AndesNet S.A.C.
+
+## 1. Mitigación de Riesgos OWASP Top 10
+* **A02:2021 – Fallas Criptográficas (Exposición de Secretos):** Para impedir que credenciales o tokens de API queden expuestos en el código fuente, el script `consumo_api.py` obtiene el token de autenticación en tiempo de ejecución mediante variables de entorno (`os.getenv("ANDESNET_API_TOKEN")`). Asimismo, el archivo `.gitignore` bloquea el rastreo de archivos sensibles (`.env`, `.pem`, `.key`, `secrets.json`) antes de cualquier commit.
+* **A01:2021 – Pérdida de Control de Acceso / A05:2021 – Configuración de Seguridad Incorrecta:** En la plantilla `infraestructura_andesnet.yaml` se aplica segmentación lógica mediante VLANs independientes (Gestión, Servidores API y Cuarentena) y reglas de firewall bajo el principio de mínimo privilegio. Se restringe el acceso administrativo exclusivamente a los puertos cifrados `22` (SSH) y `443` (HTTPS) desde la subred de gestión (`10.10.10.0/24`), denegando por defecto todo tráfico entrante no autorizado.
+
+## 2. Integración en Modelos Cloud (IaaS / PaaS)
+* **Modelo IaaS (Infraestructura como Servicio):** Los scripts de auditoría (`auditoria_dispositivos.py`) y las políticas de red se despliegan sobre instancias virtuales (AWS EC2 o Azure Virtual Machines) alojadas dentro de una red privada virtual (VPC/VNet), traduciendo las reglas YAML a Security Groups y listas de control de acceso (NACLs).
+* **Modelo PaaS (Plataforma como Servicio):** El consumo y publicación de servicios RESTful se integra mediante servicios gestionados (Azure App Service o AWS API Gateway), delegando al proveedor en la nube el balanceo de carga, el cifrado TLS en tránsito y el escalado automático.
+
+## 3. Estrategia CI/CD y Monitoreo Operativo
+* **Pipeline CI/CD (GitHub Actions):** Ante cada `push` o `pull request` hacia `main`, se ejecutan tres etapas automáticas: (1) escaneo de secretos (*secret scanning* con TruffleHog/Gitleaks) para verificar que no existan tokens expuestos, (2) análisis estático de seguridad y estilo (`bandit` y `flake8`), y (3) pruebas de validación de sintaxis YAML y Python.
+* **Monitoreo y Alertas:** Los eventos registrados en `auditoria.log` son recolectados mediante un agente (Filebeat o CloudWatch Agent) hacia un sistema centralizado (ELK Stack o Prometheus + Grafana), generando alertas automáticas ante registros de severidad `ERROR` o `WARNING` (caídas de nodos o tiempos de espera agotados).
