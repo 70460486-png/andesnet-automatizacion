@@ -1,0 +1,7 @@
+2026-12-11 14:59:51 - [INFO] - Inicio de auditoría programada de dispositivos.
+2026-12-11 14:59:53 - [ERROR] - RTR-CORE-01 (127.0.0.1:80): Tiempo de espera agotado (Timeout) al intentar conectar.
+2026-12-11 14:59:55 - [ERROR] - SW-DIST-02 (192.0.2.1:22): Tiempo de espera agotado (Timeout) al intentar conectar.
+2026-12-11 14:59:55 - [WARNING] - FW-PERIM-01 (10.10.1.254 - Firewall): Estado ADVERTENCIA (En ventana de mantenimiento).
+2026-12-11 14:59:55 - [ERROR] - SW-ACC-05: Dato inválido detectado en la dirección IP ('999.999.1.1').
+2026-12-11 14:59:55 - [ERROR] - AP-PISO2-01 (10.10.20.15 - Access Point): Estado CRÍTICO (Equipo apagado o fuera de servicio).
+2026-12-11 14:59:55 - [INFO] - Auditoría finalizada correctamente.

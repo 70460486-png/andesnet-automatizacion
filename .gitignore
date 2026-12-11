@@ -1,0 +1,13 @@
+# Entornos virtuales y caché de Python
+venv/
+__pycache__/
+*.pyc
+
+# Archivos sensibles y secretos
+.env
+*.pem
+*.key
+secrets.json
+
+# Archivos temporales
+*.tmp

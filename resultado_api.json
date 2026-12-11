@@ -1,0 +1,12 @@
+{
+    "empresa": "AndesNet S.A.C.",
+    "codigo_estado_http": 200,
+    "autenticacion_validada": true,
+    "recurso_configurado": {
+        "nombre_equipo": "RTR-CORE-01",
+        "interfaz": "GigabitEthernet0/1",
+        "direccion_ip": "10.10.100.1/24",
+        "vlan_asignada": 100,
+        "estado_operativo": "up"
+    }
+}
